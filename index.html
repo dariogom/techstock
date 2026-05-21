@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStock</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ══ VARIÁVEIS DE COR ══════════════════════════════════ */
+    :root {
+      --bg:         #0e0f11;
+      --surface:    #16181c;
+      --border:     #2a2d35;
+      --accent:     #00e5a0;
+      --accent-dim: rgba(0,229,160,0.12);
+      --text:       #f0f2f5;
+      --text2:      #8b90a0;
+      --text3:      #5a5f6e;
+      --danger:     #ff4f4f;
+      --danger-dim: rgba(255,79,79,0.12);
+      --mono:       'Space Mono', monospace;
+      --sans:       'DM Sans', sans-serif;
+      --radius:     10px;
+      --radius-lg:  16px;
+    }
+
+    /* ══ RESET ═════════════════════════════════════════════ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ══ INPUTS GLOBAL ══════════════════════════════════════ */
+    input {
+      font-family: var(--sans);
+      font-size: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+    input::placeholder { color: var(--text3); }
+
+    /* ══ TELA DE LOGIN ══════════════════════════════════════ */
+    #pagina-login {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px 44px;
+      width: 420px;
+    }
+
+    .login-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .logo-icone {
+      width: 38px; height: 38px;
+      background: var(--accent);
+      color: #0a1a14;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .logo-texto {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .login-titulo { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+    .login-sub    { font-size: 14px; color: var(--text2); margin-bottom: 32px; }
+
+    .form-group   { margin-bottom: 18px; }
+    .form-label   {
+      display: block;
+      font-size: 12px;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .login-erro {
+      background: var(--danger-dim);
+      border: 1px solid rgba(255,79,79,0.3);
+      color: #ff8080;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .btn-entrar {
+      width: 100%;
+      padding: 12px;
+      background: var(--accent);
+      color: #0a1a14;
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 8px;
+    }
+    .btn-entrar:hover  { background: #00b87d; }
+    .btn-entrar:active { transform: scale(0.98); }
+
+    .login-hint {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text3);
+      line-height: 1.8;
+    }
+    .login-hint code {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: #1e2026;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--accent);
+    }
+
+    /* ══ TELA DE CADASTRO ═══════════════════════════════════ */
+    #pagina-cadastro { display: none; }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-logo { display: flex; align-items: center; gap: 10px; }
+
+    .btn-sair {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 14px;
+      transition: all 0.15s;
+    }
+    .btn-sair:hover { border-color: var(--danger); color: var(--danger); }
+
+    .main {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+    .form-titulo {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-rodape {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-cadastrar {
+      padding: 11px 28px;
+      background: var(--accent);
+      color: #0a1a14;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 600;
+      font-family: var(--sans);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-cadastrar:hover  { background: #00b87d; }
+    .btn-cadastrar:active { transform: scale(0.98); }
+
+    .tabela-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .tabela-titulo {
+      font-size: 15px;
+      font-weight: 600;
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table  { width: 100%; border-collapse: collapse; }
+    th {
+      background: #1e2026;
+      padding: 10px 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text3);
+      text-align: left;
+      font-weight: 500;
+    }
+    td {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--text2);
+      border-top: 1px solid var(--border);
+    }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+  </style>
+</head>
+<body>
+
+  <!-- ══ TELA 1: LOGIN ══════════════════════════════════════ -->
+  <div id="pagina-login">
+    <div class="login-card">
+
+      <div class="login-logo">
+        <div class="logo-icone">TS</div>
+        <div>
+          <div class="logo-texto">TechStock</div>
+          <div class="logo-sub">Gestão de Estoque</div>
+        </div>
+      </div>
+
+      <h1 class="login-titulo">Bem-vindo de volta</h1>
+      <p  class="login-sub">Acesse com suas credenciais</p>
+
+      <div class="login-erro" id="erro">
+        Usuário ou senha inválidos
+      </div>
+
+      <form id="form-login">
+        <div class="form-group">
+          <label class="form-label" for="email">E-mail</label>
+          <input type="email" id="email" placeholder="admin@techstock.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="senha">Senha</label>
+          <input type="password" id="senha" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-entrar">Entrar no sistema</button>
+      </form>
+
+      <div class="login-hint">
+        <strong style="color:var(--text2)">Credenciais de teste:</strong><br>
+     
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ TELA 2: CADASTRO ═══════════════════════════════════ -->
+  <div id="pagina-cadastro">
+
+    <header class="header">
+      <div class="header-logo">
+        <div class="logo-icone">TS</div>
+        <span class="logo-texto">TechStock</span>
+      </div>
+      <button class="btn-sair" onclick="sair()">Sair</button>
+    </header>
+
+    <main class="main">
+
+      <!-- FORMULÁRIO -->
+      <div class="form-card">
+        <h2 class="form-titulo">Cadastrar Produto</h2>
+
+        <form id="form-produto" onsubmit="cadastrar(event)">
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label class="form-label" for="codigo">Código</label>
+              <input type="text" id="codigo" name="codigo"
+                     placeholder="Ex: HEST001001" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="marca">Marca</label>
+              <input type="text" id="marca" name="marca"
+                     placeholder="Ex: Corsair" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tipo">Tipo</label>
+              <input type="text" id="tipo" name="tipo"
+                     placeholder="Ex: Headset" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="categoria">Categoria</label>
+              <input type="text" id="categoria" name="categoria"
+                     placeholder="Ex: Periféricos" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="preco_unitario">Preço Unitário</label>
+              <input type="number" id="preco_unitario" name="preco_unitario"
+                     placeholder="0.00" step="0.01" min="0" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="custo">Custo</label>
+              <input type="number" id="custo" name="custo"
+                     placeholder="0.00" step="0.01" min="0" required>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="obs">Observações</label>
+              <input type="text" id="obs" name="obs"
+                     placeholder="Ex: Baixo estoque">
+            </div>
+
+          </div>
+
+          <div class="form-rodape">
+            <button type="submit" class="btn-cadastrar">Cadastrar Produto</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TABELA -->
+      <div class="tabela-card">
+        <h3 class="tabela-titulo">Produtos Cadastrados</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Marca</th>
+              <th>Tipo</th>
+              <th>Categoria</th>
+              <th>Preço Unit.</th>
+              <th>Custo</th>
+              <th>Obs</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela">
+            <tr>
+              <td colspan="7" style="text-align:center;padding:32px;color:var(--text3)">
+                Nenhum produto cadastrado ainda
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══ JAVASCRIPT ════════════════════════════════════════ -->
+  <script>
+    const USUARIOS = [
+      { email: 'admin@techstock.com', senha: 'admin123' }
+    ];
+
+    let produtos = [];
+
+    // ── 1. LOGIN ─────────────────────────────────────────
+    document.getElementById('form-login')
+      .addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById('email').value;
+        const senha = document.getElementById('senha').value;
+        const erro  = document.getElementById('erro');
+        const user  = USUARIOS.find(u => u.email === email && u.senha === senha);
+
+        if (user) {
+          document.getElementById('pagina-login').style.display    = 'none';
+          document.getElementById('pagina-cadastro').style.display = 'block';
+          erro.style.display = 'none';
+        } else {
+          erro.style.display = 'block';
+        }
+    });
+
+    // ── 2. CADASTRAR ─────────────────────────────────────
+    function cadastrar(e) {
+      e.preventDefault();
+
+      const produto = {
+        codigo:         document.getElementById('codigo').value,
+        marca:          document.getElementById('marca').value,
+        tipo:           document.getElementById('tipo').value,
+        categoria:      document.getElementById('categoria').value,
+        preco_unitario: document.getElementById('preco_unitario').value,
+        custo:          document.getElementById('custo').value,
+        obs:            document.getElementById('obs').value
+      };
+
+      produtos.push(produto);
+      renderizarTabela();
+      e.target.reset();
+      document.getElementById('codigo').focus();
+    }
+
+    // ── 3. RENDERIZAR TABELA ─────────────────────────────
+    function renderizarTabela() {
+      const corpo = document.getElementById('corpo-tabela');
+
+      if (produtos.length === 0) {
+        corpo.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align:center;padding:32px;color:var(--text3)">
+              Nenhum produto cadastrado ainda
+            </td>
+          </tr>`;
+        return;
+      }
+
+      corpo.innerHTML = produtos.map(p => `
+        <tr>
+          <td style="font-family:monospace;color:#00e5a0">${p.codigo}</td>
+          <td>${p.marca}</td>
+          <td>${p.tipo}</td>
+          <td>${p.categoria}</td>
+          <td>R$ ${parseFloat(p.preco_unitario).toFixed(2)}</td>
+          <td>R$ ${parseFloat(p.custo).toFixed(2)}</td>
+          <td>${p.obs || '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ── 4. SAIR ──────────────────────────────────────────
+    function sair() {
+      document.getElementById('pagina-cadastro').style.display = 'none';
+      document.getElementById('pagina-login').style.display    = 'flex';
+      document.getElementById('email').value = '';
+      document.getElementById('senha').value = '';
+      produtos = [];
+      renderizarTabela();
+    }
+  </script>
+
+</body>
+</html>
